@@ -14,7 +14,7 @@ Read-only MCP server with one tool: `extract_fields`. It pulls **emails**, **UUI
 
 ## Sensitivity ceiling
 
-Honors Agent Raft [`RAFT_SENSITIVITY_CEILING`](https://github.com/cryptoblinx/agent-raft/blob/main/SECURITY.md):
+Honors Agent Raft [`RAFT_SENSITIVITY_CEILING`](https://github.com/cryptoblinx/agent-raft/blob/master/SECURITY.md):
 
 | Ceiling | Returned |
 | --- | --- |
