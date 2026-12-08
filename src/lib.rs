@@ -4,7 +4,9 @@
 //! inside the model context.
 
 pub mod extract;
+pub mod sensitivity;
 pub mod server;
 
 pub use extract::{Extracted, extract_fields};
+pub use sensitivity::Level as SensitivityLevel;
 pub use server::RecognizeServer;

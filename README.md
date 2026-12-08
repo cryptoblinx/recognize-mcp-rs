@@ -12,13 +12,28 @@ Read-only MCP server with one tool: `extract_fields`. It pulls **emails**, **UUI
 | Output JSON | 8_000 characters |
 | Hits per category | 20 |
 
+## Sensitivity ceiling
+
+Honors Agent Raft [`RAFT_SENSITIVITY_CEILING`](https://github.com/cryptoblinx/agent-raft/blob/main/SECURITY.md):
+
+| Ceiling | Returned |
+| --- | --- |
+| `public` | dates, UUIDs only (emails + amounts withheld) |
+| `internal` (default) | all categories |
+| `restricted` | all categories for this tool; still no network |
+
+Withheld fields leave a short `note`. Audit logs tool name, allow, ceiling, and counts — not raw text.
+
 ## Configure (Cursor)
 
 ```json
 {
   "mcpServers": {
     "recognize": {
-      "command": "recognize-mcp-rs"
+      "command": "recognize-mcp-rs",
+      "env": {
+        "RAFT_SENSITIVITY_CEILING": "internal"
+      }
     }
   }
 }

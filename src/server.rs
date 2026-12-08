@@ -55,14 +55,19 @@ impl RecognizeServer {
         if args.text.trim().is_empty() {
             return Err("text must not be empty".into());
         }
+        let ceiling = crate::sensitivity::Level::from_env()?;
         let Extracted {
             emails,
             uuids,
             dates,
             amounts,
             note,
-        } = extract::extract_fields(&args.text);
-        tracing::debug!(
+        } = crate::sensitivity::apply_ceiling(extract::extract_fields(&args.text), ceiling);
+        // Audit: no args/bodies — only tool, allow, ceiling, counts.
+        tracing::info!(
+            tool = "extract_fields",
+            allow = true,
+            ceiling = %ceiling,
             emails = emails.len(),
             uuids = uuids.len(),
             dates = dates.len(),
