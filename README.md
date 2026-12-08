@@ -1,5 +1,7 @@
 # recognize-mcp-rs
 
+![recognize-mcp-rs cover](assets/cover.jpg)
+
 Read-only MCP server with one tool: `extract_fields`. It pulls **emails**, **UUIDs**, **dates** and **money-like amounts** out of messy text with regexes — no LLM and no network. Agents use it so they do not burn context re-parsing the same string.
 
 ## Caps
