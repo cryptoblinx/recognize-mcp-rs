@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 description = "Read-only MCP tool that extracts emails, UUIDs, dates and amounts from text (no LLM)"
-license = "MIT OR Apache-2.0"
+license = "MIT OR Apache-2.0"`r`nrepository = "https://github.com/cryptoblinx/recognize-mcp-rs"
 readme = "README.md"
 keywords = ["mcp", "extract", "recognize", "agent"]
 categories = ["command-line-utilities", "text-processing"]
